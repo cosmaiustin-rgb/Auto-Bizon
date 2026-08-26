@@ -276,5 +276,86 @@
 
 </div>
 
+  <style>
+.login-box {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.login-card {
+  background: white;
+  width: 90%;
+  max-width: 380px;
+  padding: 25px;
+  border-radius: 15px;
+  box-sizing: border-box;
+}
+
+.login-card h2 {
+  margin-top: 0;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #f4511e;
+  color: white;
+  font-weight: bold;
+}
+
+.close-login {
+  background: #777 !important;
+}
+</style>
+
+<div class="login-box" id="loginBox">
+  <div class="login-card">
+    <h2>Cont Auto Bizon</h2>
+
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Parolă">
+
+    <button onclick="createAccount()">Creează cont</button>
+    <button onclick="loginAccount()">Intră în cont</button>
+    <button class="close-login" onclick="closeLogin()">Închide</button>
+  </div>
+</div>
+
+<script>
+function openLogin() {
+  document.getElementById("loginBox").style.display = "flex";
+}
+
+function closeLogin() {
+  document.getElementById("loginBox").style.display = "none";
+}
+
+function createAccount() {
+  alert("Formularul de creare cont este pregătit. Urmează conectarea la Supabase.");
+}
+
+function loginAccount() {
+  alert("Formularul de autentificare este pregătit. Urmează conectarea la Supabase.");
+}
+
+document.querySelector(".login").onclick = openLogin;
+</script>
 </body>
 </html>
