@@ -365,6 +365,37 @@ async function createAccount() {
         return;
     }
 
+    const { data, error } = await supabaseClient.auth.signUp({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        alert("Eroare: " + error.message);
+        return;
+    }
+
+    if (!data.user) {
+        alert("Contul nu a putut fi creat.");
+        return;
+    }
+
+    const { error: profileError } = await supabaseClient
+        .from("profiles")
+        .upsert({
+            id: data.user.id,
+            role: "client",
+            points: 0
+        });
+
+    if (profileError) {
+        alert("Contul a fost creat, dar profilul nu a putut fi creat: " + profileError.message);
+        return;
+    }
+
+    alert("Cont creat cu succes!");
+}
+
     const { error } = await supabaseClient.auth.signUp({
         email: email,
         password: password
